@@ -27,6 +27,7 @@
 #include "opts.h"
 #include "see.h"
 #include "stats.h"
+#include "tunable.h"
 #include "uci.h"
 
 namespace stormphrax::search {
@@ -725,7 +726,8 @@ namespace stormphrax::search {
             }
 
             const auto rfpMargin = [&] {
-                auto margin = tunable::rfpMargin() * std::max(depth - improving, 0);
+            const auto rfpDepth = std::max(depth - improving, 0);
+                auto margin = tunable::rfpMargin() * rfpDepth + tunable::rfpQuadMargin() * rfpDepth * rfpDepth;
                 if (complexity) {
                     margin += *complexity * rfpCorrplexityScale() / 128;
                 }
